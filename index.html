@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KlikBisnis · Aplikasi Keuangan untuk Warung dan UMKM</title>
+<meta name="description" content="Catat pemasukan dan pengeluaran warung dalam 10 detik. Untung hari ini langsung terlihat. Sekali bayar, tanpa langganan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#F2F8F6;--card:#fff;--text:#0E1E1C;--muted:#566C68;--line:#DAE7E4;--p1:#0A5C56;--p2:#19B79F;--acc:#FFB41F;--acc2:#FF7A59;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1413;--card:#122220;--text:#E6F3F0;--muted:#8DA8A3;--line:#203532;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1413;--card:#122220;--text:#E6F3F0;--muted:#8DA8A3;--line:#203532;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:500;line-height:1.55}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}
+.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--p1),var(--p2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.logo b{color:var(--p2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:800;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#2A1600;box-shadow:0 10px 22px -10px rgba(255,122,89,.8)}
+.btn.sec{border:1.5px solid var(--line);background:var(--card)}
+.btn.sm{padding:9px 16px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.btn,html{transition:none;scroll-behavior:auto}}
+.hero{padding:44px 0 36px;display:grid;gap:34px;align-items:center}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700;color:var(--p2);margin-bottom:16px}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.1;margin:0 0 16px;font-weight:800;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--p2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--muted);margin:0 0 24px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.mock{position:relative;max-width:340px;margin:0 auto;width:100%}
+.hc{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:22px;background:linear-gradient(135deg,var(--p1),#0F8C7C 55%,var(--p2));box-shadow:0 24px 40px -20px rgba(10,92,86,.8)}
+.hc::before{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.13)}
+.hc::after{content:"";position:absolute;right:20px;bottom:-70px;width:140px;height:140px;border-radius:50%;background:rgba(255,180,31,.3)}
+.hc>*{position:relative;z-index:1}
+.hc small{opacity:.85;font-size:13px;font-weight:600}
+.hc .big{font-size:34px;font-weight:800;margin:4px 0 14px}
+.hc .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hc .p{background:rgba(255,255,255,.17);border-radius:16px;padding:10px 12px;font-size:14px;font-weight:800}
+.hc .p small{display:block;font-size:12px}
+.chip{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13px;font-weight:800;box-shadow:0 12px 24px -12px rgba(0,0,0,.35)}
+.chip.a{left:-10px;bottom:-22px}.chip.b{right:-6px;top:-18px}
+.note{text-align:center;font-size:12px;color:var(--muted);margin-top:34px}
+section{padding:46px 0}
+h2{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 10px;font-weight:800;letter-spacing:-.5px;text-align:center}
+.sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 30px}
+.grid{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card .e{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,rgba(25,183,159,.18),rgba(255,180,31,.22));margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.steps .n{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.price{position:relative}
+.price.hot{border:2px solid var(--p2)}
+.price .bd{position:absolute;top:-12px;right:18px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#2A1600;font-size:12px;font-weight:800;padding:4px 12px;border-radius:99px}
+.price .rp{font-size:34px;font-weight:800;margin:6px 0}
+.price .rp small{font-size:14px;color:var(--muted);font-weight:600}
+.price ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:9px;font-size:15px}
+.price li::before{content:"✓";color:var(--p2);font-weight:800;margin-right:9px}
+.price .btn{width:100%}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0 0;color:var(--muted);font-size:15px}
+.final{background:linear-gradient(135deg,var(--p1),#0F8C7C 60%,var(--p2));color:#fff;border-radius:30px;padding:38px 22px;text-align:center}
+.final h2{color:#fff}.final p{opacity:.9;margin:0 0 22px}
+footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
+.dm{display:grid;gap:16px;max-width:960px;margin:0 auto}
+.dm .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin:0 0 14px}
+.dm .seg.s3{grid-template-columns:repeat(3,1fr)}
+.dm .seg button{border:0;background:none;font:inherit;font-weight:700;color:var(--muted);padding:10px;border-radius:12px;cursor:pointer}
+.dm .seg button.on{background:var(--p1);color:#fff}
+.dm label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.dm input,.dm select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.dm .hint{color:var(--muted);font-size:13px;margin:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 8px 12px;text-align:center;font:inherit;font-weight:700;color:var(--text);cursor:pointer;transition:transform .1s}
+.tile:active{transform:scale(.96)}
+.tile .e2{font-size:28px;display:block}
+.tile small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.tile .bd{position:absolute;top:6px;right:8px;background:var(--p1);color:#fff;border-radius:99px;font-size:11px;padding:1px 8px}
+.flash{min-height:22px;margin:12px 0 0;font-size:13px;font-weight:700;color:var(--p2)}
+.dm h3{margin:0 0 4px}
+.chart{display:flex;gap:8px;align-items:flex-end;height:150px;margin-top:12px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.chart .col i{display:block;width:70%;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--p2),var(--p1));min-height:3px}
+.chart .bv{font-size:11px;font-weight:700}
+.chart small{font-size:11px;color:var(--muted)}
+.bk{margin:12px 0}.bk>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.dmerr{color:#E5484D;font-size:13px;font-weight:600;min-height:20px;margin:10px 0 0}
+.dm button:focus-visible,.dm input:focus-visible,.dm select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+@media(min-width:760px){.dm{grid-template-columns:1.05fr .95fr;align-items:start}}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#atas"><i>🖱️</i>Klik<b>Bisnis</b></a><a class="btn pri sm" data-wa href="#">Chat WhatsApp</a></div></header>
+<main id="atas">
+<div class="wrap hero">
+<div>
+<span class="tag">Aplikasi keuangan untuk warung dan UMKM</span>
+<h1>Catat uang warung <em>semudah klik.</em></h1>
+<p class="lead">Catat pemasukan dan pengeluaran dalam 10 detik. Untung hari ini langsung terlihat, lengkap dengan laporan bulanan dan ekspor ke Excel. Sekali bayar, tanpa langganan.</p>
+<div class="cta"><a class="btn pri" href="#demo">Coba demo gratis</a><a class="btn sec" data-wa href="#">Tanya lewat WhatsApp</a></div>
+</div>
+<div class="mock"><div class="hc"><small>Untung bersih hari ini</small><div class="big">Rp255.000</div><div class="two"><div class="p"><small>↓ Pemasukan</small>Rp510.000</div><div class="p"><small>↑ Pengeluaran</small>Rp255.000</div></div></div>
+<div class="chip b">🍛 +Rp350.000</div><div class="chip a">📊 Laporan otomatis</div></div>
+</div>
+<p class="note wrap">Contoh tampilan aplikasi</p>
+
+<section><div class="wrap"><h2>Warung rame, tapi uang entah ke mana?</h2><p class="sub">Masalah yang sering dialami pemilik warung dan usaha kecil.</p>
+<div class="grid g3"><div class="card"><div class="e">🧾</div><h3>Nota hilang</h3><p>Catatan di kertas gampang rusak, tercecer, atau lupa ditulis.</p></div><div class="card"><div class="e">🤷</div><h3>Untung tidak jelas</h3><p>Uang masuk banyak, tapi tidak tahu sisa untung setelah belanja bahan.</p></div><div class="card"><div class="e">😵</div><h3>Laporan ribet</h3><p>Akhir bulan bingung menghitung ulang semuanya dari awal.</p></div></div></div></section>
+
+<section><div class="wrap"><h2>Simpel, tapi lengkap</h2><p class="sub">Dibuat khusus untuk penjual yang sibuk, dengan tampilan seperti aplikasi m-banking.</p>
+<div class="grid g3"><div class="card"><div class="e">⚡</div><h3>Catat 10 detik</h3><p>Tap tombol +, isi nominal, pilih kategori. Selesai.</p></div><div class="card"><div class="e">💰</div><h3>Untung otomatis</h3><p>Pemasukan dikurangi pengeluaran, langsung tampil di beranda.</p></div><div class="card"><div class="e">📊</div><h3>Laporan dan grafik</h3><p>Ringkasan bulanan, grafik 7 hari, dan pengeluaran per kategori.</p></div><div class="card"><div class="e">📗</div><h3>Ekspor ke Excel</h3><p>Unduh laporan rapi untuk arsip, pajak, atau pengajuan pinjaman.</p></div><div class="card"><div class="e">🏷️</div><h3>Nama warung sendiri</h3><p>Ganti nama usaha sesuai warungmu, tampil di beranda dan laporan.</p></div><div class="card"><div class="e">🔓</div><h3>Tanpa langganan</h3><p>Bayar sekali, pakai terus. Tidak ada tagihan bulanan.</p></div></div></div></section>
+
+<section id="demo"><div class="wrap"><h2>Coba langsung di sini</h2><p class="sub">Tap menu setiap ada yang beli, tambah pengeluaran, lalu lihat laporan harian, mingguan, dan bulanan berubah.</p>
+<div class="dm">
+<div><div class="seg s3" id="dm-tabs"><button data-p="1" class="on">Harian</button><button data-p="7">Mingguan</button><button data-p="28">Bulanan</button></div>
+<div class="hc"><small id="dm-lb">Untung bersih hari ini</small><div class="big" id="dm-big">Rp0</div><div class="two"><div class="p"><small>↓ Pemasukan</small><span id="dm-in">Rp0</span></div><div class="p"><small>↑ Pengeluaran</small><span id="dm-out">Rp0</span></div></div></div>
+<div class="card" id="dm-ch" style="margin-top:14px"></div><div class="card" id="dm-top" style="margin-top:14px"></div></div>
+<div class="card"><h3>🛒 Catat penjualan</h3><p class="hint">Tap menu setiap ada yang beli. Angka kecil = terjual hari ini.</p><div class="tiles" id="dm-tiles"></div><p class="flash" id="dm-flash" aria-live="polite">Coba tap salah satu menu di atas.</p>
+<h3 style="margin-top:22px">💸 Catat pengeluaran</h3><label for="dm-cat">Untuk apa</label><select id="dm-cat"><option>Belanja beras</option><option>Belanja ayam</option><option>Belanja ikan</option><option>Gas</option><option>Listrik dan air</option><option>Lainnya</option></select><label for="dm-amt">Nominal (Rp)</label><input id="dm-amt" inputmode="numeric" placeholder="Contoh: 150.000" autocomplete="off"><button class="btn sec" id="dm-add" style="width:100%;margin-top:14px">Tambah pengeluaran</button><p class="dmerr" id="dm-err"></p></div>
+</div><p class="note wrap" style="margin-top:20px">Angka di atas adalah data contoh. Di aplikasi asli, kamu mencatat penjualan dan pengeluaran warungmu sendiri.</p></div></section>
+
+<section><div class="wrap"><h2>Cara mulainya</h2><p class="sub">Tiga langkah, tanpa instalasi rumit.</p>
+<div class="grid g3 steps"><div class="card"><div class="n">1</div><h3>Pesan lewat WhatsApp</h3><p>Pilih paket, kirim pesan, dan lakukan pembayaran.</p></div><div class="card"><div class="n">2</div><h3>Terima tautan aplikasi</h3><p>Buka lewat HP, bisa ditambahkan ke layar utama.</p></div><div class="card"><div class="n">3</div><h3>Mulai mencatat</h3><p>Isi nama warung, catat penjualan pertamamu hari ini.</p></div></div></div></section>
+
+<section id="harga"><div class="wrap"><h2>Harga sekali bayar</h2><p class="sub">Pilih paket yang pas untuk usahamu.</p>
+<div class="grid g2" style="max-width:760px;margin:0 auto">
+<div class="card price"><h3>Starter</h3><div class="rp">Rp299.000 <small>sekali bayar</small></div><ul><li>Catat pemasukan dan pengeluaran</li><li>Ringkasan untung harian dan bulanan</li><li>Ekspor laporan ke Excel</li><li>Nama warung sendiri</li></ul><a class="btn sec" data-wa data-p="Starter" href="#">Pilih Starter</a></div>
+<div class="card price hot"><span class="bd">Terpopuler</span><h3>Pro</h3><div class="rp">Rp599.000 <small>sekali bayar</small></div><ul><li>Semua fitur Starter</li><li>Bantuan setup sampai bisa dipakai</li><li>Prioritas bantuan lewat WhatsApp</li><li>Update fitur gratis 1 tahun</li></ul><a class="btn pri" data-wa data-p="Pro" href="#">Pilih Pro</a></div>
+</div></div></section>
+
+<section><div class="wrap" style="max-width:720px"><h2>Pertanyaan umum</h2><p class="sub">Yang sering ditanyakan sebelum membeli.</p>
+<details><summary>Apakah harus bayar bulanan?</summary><p>Tidak. Kamu bayar sekali dan bisa memakainya seterusnya.</p></details>
+<details><summary>Data saya disimpan di mana?</summary><p>Data tersimpan di browser HP kamu, bukan di server kami. Karena itu, rutin ekspor ke Excel sebagai cadangan, terutama sebelum ganti HP atau menghapus data browser.</p></details>
+<details><summary>Perlu internet?</summary><p>Perlu untuk membuka aplikasi pertama kali dan untuk ekspor. Pastikan kamu menggunakan browser yang sama agar data tetap terbaca.</p></details>
+<details><summary>Cocok untuk usaha apa saja?</summary><p>Dirancang untuk warung makanan, tapi bisa dipakai usaha kecil lain yang butuh pencatatan pemasukan dan pengeluaran sederhana.</p></details>
+</div></section>
+
+<section><div class="wrap"><div class="final"><h2>Siap tahu untung warungmu hari ini?</h2><p>Coba demonya dulu, atau langsung tanya lewat WhatsApp.</p><div class="cta" style="justify-content:center"><a class="btn pri" href="#demo">Coba demo gratis</a><a class="btn sec" data-wa href="#" style="color:var(--text)">Chat WhatsApp</a></div></div></div></section>
+</main>
+<footer><div class="wrap">© <span id="yr">2026</span> KlikBisnis · Aplikasi keuangan untuk UMKM</div></footer>
+<script>
+const WA="6281234567890";
+document.querySelectorAll("[data-wa]").forEach(a=>{const p=a.dataset.p;const t=p?`Halo KlikBisnis, saya tertarik dengan paket ${p} untuk aplikasi keuangan warung.`:"Halo KlikBisnis, saya ingin tanya aplikasi keuangan untuk warung.";a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener"});
+document.getElementById("yr").textContent=new Date().getFullYear();
+const M=[{n:"Nasi putih",e:"🍚",p:5000},{n:"Ayam goreng",e:"🍗",p:15000},{n:"Ikan goreng",e:"🐟",p:12000},{n:"Telur dadar",e:"🍳",p:6000},{n:"Es teh",e:"🧋",p:4000},{n:"Tempe tahu",e:"🥘",p:3000}];
+const EM={};M.forEach(m=>EM[m.n]=m.e);
+const R=[];
+for(let d=0;d<28;d++){M.forEach((m,i)=>{const q=3+((d*7+i*5)%9);R.push({d,t:"in",k:m.n,q,a:q*m.p})});
+R.push({d,t:"out",k:"Belanja bahan",q:1,a:150000+((d*37)%5)*15000});if(d%6===0)R.push({d,t:"out",k:"Gas",q:1,a:85000})}
+const rpf=n=>(n<0?"-":"")+"Rp"+Math.abs(Math.round(n)).toLocaleString("id-ID");
+const $=id=>document.getElementById(id);
+const sm=(a,t)=>a.filter(x=>x.t===t).reduce((s,x)=>s+x.a,0);
+let P=1;
+$("dm-tiles").innerHTML=M.map((m,i)=>`<button class="tile" data-i="${i}"><span class="bd" id="bd${i}">0</span><span class="e2">${m.e}</span>${m.n}<small>${rpf(m.p)}</small></button>`).join("");
+function dRender(){
+const a=R.filter(x=>x.d<P),i=sm(a,"in"),o=sm(a,"out");
+$("dm-lb").textContent="Untung bersih "+(P===1?"hari ini":P===7?"7 hari terakhir":"4 minggu terakhir");
+$("dm-big").textContent=rpf(i-o);$("dm-in").textContent=rpf(i);$("dm-out").textContent=rpf(o);
+M.forEach((m,k)=>{$("bd"+k).textContent=R.filter(x=>x.d===0&&x.t==="in"&&x.k===m.n).reduce((s,x)=>s+x.q,0)});
+const bars=[];
+if(P===7)for(let d=6;d>=0;d--){const b=R.filter(x=>x.d===d);bars.push({l:new Date(Date.now()-d*864e5).toLocaleDateString("id-ID",{weekday:"short"}),v:sm(b,"in")-sm(b,"out")})}
+if(P===28)for(let w=3;w>=0;w--){const b=R.filter(x=>x.d>=w*7&&x.d<w*7+7);bars.push({l:"Mgg "+(4-w),v:sm(b,"in")-sm(b,"out")})}
+const mx=Math.max(1,...bars.map(b=>b.v));
+$("dm-ch").style.display=bars.length?"":"none";
+$("dm-ch").innerHTML=bars.length?`<h3>${P===7?"Untung per hari":"Untung per minggu"}</h3><div class="chart">${bars.map(b=>`<div class="col"><span class="bv">${Math.round(b.v/1000)}rb</span><i style="height:${Math.max(b.v,0)/mx*90}px"></i><small>${b.l}</small></div>`).join("")}</div>`:"";
+const by={};a.filter(x=>x.t==="in").forEach(x=>{by[x.k]=by[x.k]||{q:0,a:0};by[x.k].q+=x.q;by[x.k].a+=x.a});
+const rows=Object.entries(by).sort((x,y)=>y[1].a-x[1].a),m2=rows[0]?rows[0][1].a:1;
+$("dm-top").innerHTML="<h3>Pemasukan per menu</h3>"+rows.map(([k,v])=>`<div class="bk"><div><span>${EM[k]} ${k} · ${v.q} porsi</span><b>${rpf(v.a)}</b></div><div class="bar"><i style="width:${v.a/m2*100}%"></i></div></div>`).join("")}
+$("dm-tiles").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;const m=M[b.dataset.i];R.push({d:0,t:"in",k:m.n,q:1,a:m.p});$("dm-flash").textContent="+1 "+m.n+" · "+rpf(m.p);dRender()});
+$("dm-tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P=Number(b.dataset.p);$("dm-tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));dRender()});
+$("dm-amt").addEventListener("input",e=>{const v=e.target.value.replace(/\D/g,"").slice(0,9);e.target.value=v?Number(v).toLocaleString("id-ID"):"";$("dm-err").textContent=""});
+$("dm-add").addEventListener("click",()=>{const a=Number($("dm-amt").value.replace(/\D/g,""));if(!a){$("dm-err").textContent="Isi nominal dulu.";return}
+R.push({d:0,t:"out",k:$("dm-cat").value,q:1,a});$("dm-flash").textContent="-"+rpf(a)+" · "+$("dm-cat").value;$("dm-amt").value="";dRender()});
+dRender();
+</script>
+</body>
+</html>
